@@ -1,6 +1,6 @@
 {
   "name": "ha-unifi-drive-card",
-  "version": "0.3.6",
+  "version": "0.3.7",
   "description": "Unifi Drive / UNAS Card for the Home Assistant unifi_unas integration.",
   "type": "module",
   "private": false,

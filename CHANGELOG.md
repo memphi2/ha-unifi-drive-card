@@ -6,6 +6,20 @@
 
 - None pending.
 
+## 0.3.7 - 2026-12-10
+
+### Changed
+
+- Simplified the README around installation, first use and card settings. The
+  Marketplace hides GitHub-only installation instructions on HA 2026.12 and
+  newer.
+- Test the latest stable Home Assistant frontend alongside the fixed minimum
+  on every CI run and weekly, without relying on GitHub Raw downloads.
+- Refresh locked development dependencies to resolve the `cross-spawn`,
+  `minimatch` and `ws` audit findings, and check npm updates weekly.
+- Clarified ZIP installation on HA 2026.12 and the JavaScript fallback for
+  earlier supported versions. The card's runtime behavior is unchanged.
+
 ## 0.3.6 - 2026-11-06
 
 ### Changed
