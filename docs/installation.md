@@ -4,7 +4,7 @@
 
 - Home Assistant with dashboards enabled.
 - Home Assistant 2026.4 or newer. Original frontend components from 2026.4.0
-  and 2026.11.0 are tested in Chromium; see the
+  and the latest stable release are tested in Chromium; see the
   [validation boundaries](development.md#tooling).
 - The `unifi_unas` integration is installed and exposes entities.
 - You can refresh browser cache after updates.
@@ -28,8 +28,10 @@ Open the button above or go to **Settings > Marketplace**, search for
 **Unifi Drive / UNAS Card**, and install it from the **Dashboard** category
 (`plugin` in the catalog). Reload the browser after installation.
 
-The Marketplace uses the existing `hacs.json` metadata and the JavaScript asset
-from the latest release. It adds a module resource with a version query
+The Marketplace uses the existing `hacs.json` metadata. Home Assistant 2026.12
+and newer install the ZIP asset from the latest release; 2026.11 and earlier
+use the JavaScript asset, which also remains a fallback. The Marketplace adds
+a module resource with a version query
 parameter, so each update receives a new browser cache key. Existing HACS
 repositories and `/hacsfiles/` resources carry over; do not add a duplicate
 card resource.

@@ -56,8 +56,9 @@ describe("workflow security boundaries", () => {
     expect(dependabot.updates.map((update: any) => update["package-ecosystem"]).sort())
       .toEqual(["github-actions", "npm"]);
     for (const update of dependabot.updates) {
-      expect(update.schedule.interval).toBe("quarterly");
-      expect(update["open-pull-requests-limit"]).toBe(1);
+      const npm = update["package-ecosystem"] === "npm";
+      expect(update.schedule.interval).toBe(npm ? "weekly" : "quarterly");
+      expect(update["open-pull-requests-limit"]).toBe(npm ? 2 : 1);
       expect(Object.values<any>(update.groups).some((group) => group["applies-to"] === "security-updates"))
         .toBe(true);
       for (const ignore of update.ignore ?? []) {
