@@ -46,9 +46,10 @@ actions.
 `npm run ha:components-smoke` loads the original HA 2026.4.0 frontend
 (`20260325.5`) and the frontend required by the latest stable Home Assistant
 Core release. The minimum wheel is pinned in the repository. For the current
-baseline, the test resolves the latest stable Core version on PyPI, reads its
-official frontend requirement, then downloads and checks the corresponding
-wheel against PyPI's SHA-256 digest. Beta releases are not selected. Pass
+baseline, the test resolves the latest stable Core version on PyPI, verifies
+its source archive against PyPI's SHA-256 digest, reads the frontend requirement
+from that archive, then checks the corresponding frontend wheel against PyPI's
+SHA-256 digest. Beta releases are not selected. Pass
 `-- minimum` or `-- current` to run a single baseline.
 CI runs both baselines on pull requests, pushes to `main`, and weekly so new
 stable Home Assistant releases are checked even without card changes.
