@@ -44,8 +44,15 @@ into a reordered wide horizontal layout, and dispatches tap, double-tap and hold
 actions.
 
 `npm run ha:components-smoke` loads the original HA 2026.4.0 frontend
-(`20260325.5`) and HA 2026.11.0 frontend (`20261028.4`) from SHA-256-pinned
-PyPI wheels. Pass `-- minimum` or `-- current` to run a single baseline.
+(`20260325.5`) and the frontend required by the latest stable Home Assistant
+Core release. The minimum wheel is pinned in the repository. For the current
+baseline, the test resolves the latest stable Core version on PyPI, verifies
+its source archive against PyPI's SHA-256 digest, reads the frontend requirement
+from that archive, then checks the corresponding frontend wheel against PyPI's
+SHA-256 digest. Beta releases are not selected. Pass
+`-- minimum` or `-- current` to run a single baseline.
+CI runs both baselines on pull requests, pushes to `main`, and weekly so new
+stable Home Assistant releases are checked even without card changes.
 It renders the card and its
 visual editor against original HA components and types a name through the real
 text selector, then toggles compact mode using the real switch, its label and
@@ -57,8 +64,10 @@ Registry, context and API data are synthetic. This checks frontend
 compatibility; it does not test a live HA backend, device services, or a Marketplace
 installation. The `hacs.json` minimum is tied to the tested 2026.4.0 baseline.
 
-If Chromium reports `Disk quota exceeded` for its temporary profile, select a
-writable temporary filesystem, for example `TMPDIR=/var/tmp npm run render-smoke`.
+If Chromium or the frontend wheel reports `Disk quota exceeded` or `EDQUOT`,
+select a writable temporary filesystem, for example
+`TMPDIR=/dev/shm npm run ha:components-smoke` or
+`TMPDIR=/var/tmp npm run render-smoke`.
 The test does not retry or suppress browser errors.
 
 CI and release automation run the original-component test and the synthetic

@@ -11,6 +11,7 @@ import os from "node:os";
 import path from "node:path";
 import { promisify } from "node:util";
 import puppeteer from "puppeteer-core";
+import { resolveCurrentFrontend } from "./ha_frontend_baselines.mjs";
 
 const exec = promisify(execFile);
 const baselines = JSON.parse(
@@ -19,7 +20,9 @@ const baselines = JSON.parse(
 const selected = process.argv[2] ? [process.argv[2]] : Object.keys(baselines);
 for (const key of selected) {
   assert(baselines[key], `Unknown frontend baseline: ${key}`);
-  await runBaseline(baselines[key]);
+  await runBaseline(baselines[key].source === "latest-stable"
+    ? await resolveCurrentFrontend()
+    : baselines[key]);
 }
 
 async function runBaseline(baseline) {
