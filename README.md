@@ -65,7 +65,7 @@ Restart and shutdown buttons are hidden by default. Enable **System actions** on
 
 - [Installation and missing card](docs/installation.md) | [Troubleshooting](docs/troubleshooting.md)
 - [Configuration](docs/configuration.md) | [Development and tests](docs/development.md)
-- [Security reporting](SECURITY.md) | [Changelog](CHANGELOG.md) | [Latest release notes](release-notes/v0.3.6.md)
+- [Security reporting](SECURITY.md) | [Changelog](CHANGELOG.md) | [Latest release notes](release-notes/v0.3.7.md)
 - [License](LICENSE) | [Third-party notices](THIRD_PARTY_NOTICES.md) | [Legal and acknowledgements](docs/legal.md)
 
 Built with Codex.
