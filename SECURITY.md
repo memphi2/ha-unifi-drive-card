@@ -24,7 +24,9 @@ components. These browser tests use synthetic registry/API data and do not prove
 live-device security or backend permissions.
 
 CI audits all locked npm dependencies, including build and test tools. Routine
-npm and GitHub Actions updates are grouped quarterly. Security updates use
+npm updates are grouped weekly and GitHub Actions updates quarterly. The
+required `test` job audits the lockfile once per CI run, including weekly runs.
+Releases repeat the audit before building. Security updates use
 separate Dependabot groups and require the repository's automated security
 updates setting to remain enabled. CodeQL runs on pull requests, main pushes
 and a weekly schedule.

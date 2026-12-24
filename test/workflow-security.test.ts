@@ -33,9 +33,27 @@ describe("workflow security boundaries", () => {
     expect(ci.jobs["node-checks"].strategy.matrix.node).toEqual([22, 24, 26]);
     expect(ci.jobs.test.needs).toEqual(["node-checks", "ha-components"]);
     expect(ci.jobs.test.if).toBe("always()");
-    expect(ci.jobs.test.steps[0].env.NODE_RESULT).toBe("${{ needs.node-checks.result }}");
-    expect(ci.jobs.test.steps[0].env.HA_RESULT).toBe("${{ needs.ha-components.result }}");
-    expect(ci.jobs.test.steps[0].run).toBe('test "$NODE_RESULT" = success && test "$HA_RESULT" = success');
+    const gate = ci.jobs.test.steps.at(-1);
+    expect(gate.if).toBe("always()");
+    expect(gate.env.NODE_RESULT).toBe("${{ needs.node-checks.result }}");
+    expect(gate.env.HA_RESULT).toBe("${{ needs.ha-components.result }}");
+    expect(gate.run).toBe('test "$NODE_RESULT" = success && test "$HA_RESULT" = success');
+  });
+
+  it("enforces a single blocking lockfile audit outside the matrix and again before release", () => {
+    const audit = "npm audit --package-lock-only --audit-level=low";
+    for (const job of [ci.jobs.test, release.jobs.release]) {
+      const steps = job.steps.filter((step: any) => step.run === audit);
+      expect(steps).toHaveLength(1);
+      expect(steps[0]).not.toHaveProperty("if");
+      expect(steps[0]).not.toHaveProperty("continue-on-error");
+    }
+    const scripts = JSON.parse(readFileSync("package.json", "utf8")).scripts;
+    expect(scripts.check).toBe("npm run check:code && npm run security-audit");
+    expect(scripts["security-audit"]).toBe(audit);
+    expect(scripts["check:code"]).not.toContain("audit");
+    expect(ci.jobs["node-checks"].steps.at(-1).run).toBe("npm run check:code");
+    expect(ci.on.schedule.length).toBeGreaterThan(0);
   });
 
   it("runs publication only after the read-only build succeeds", () => {
